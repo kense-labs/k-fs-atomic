@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `3b705dd9b7deda299324ca864b6dd18c75f9f539`，工具 `k v0.2.2-1-gad64ed9-dirty (runtime 2f7840622c2e)`
-- [端到端程序](../tests/e2e.k) 通过。验证范围为对普通文件或新路径调用标准库原子替换，限制写入字节数并拒绝末级链接。未模拟断电、权限切换或并发路径替换。
-- [独立判据及枚举](model.k) 生成 128 个观察值，期望为真的有 36 个，为假的有 92 个。
-- 输入边界为0 至 15 字节与 8 个预算组合，检查落盘值。
-- 契约文件 SHA-256 为 `790ad3c5552f13f9e2c4cfef36ed959f5be1c3fae05b36df30f9c8c9d9bf4c9b`。
+- 实现提交 `0a930aba50894fd98bea117e3629f0c193cdaf0b`，工具 `k v0.4.1-65-gaa152f5 (runtime ad0b647c1a57)`
+- [端到端程序](../tests/e2e.k) 通过。验证范围为普通文件字节预算和原子替换，拒绝末级链接。新增 POSIX 模式选择，支持保留旧文件的九位权限或显式指定新权限。
+- [独立判据及枚举](model.k) 生成 192 个观察值，期望为真的有 60 个，为假的有 132 个。
+- 输入边界为128 个长度和预算组合，加 64 种权限、预算、目标存在与保留策略组合，核对文件内容、权限和失败保留。端到端覆盖目录、链接和非 root 用户写入受限目录。假设受信父目录与串行写入，未证明断电、任意路径竞态或进程被杀后的临时文件清理。
+- 契约文件 SHA-256 为 `371dbfda061f06098d52563b5aac6a792315d48f570f46f954f4541d20427588`。
 
 ## 结果
 
 ```text
-states: 255 generated, 128 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=127 Evaluate=127
+states: 383 generated, 192 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=191 Evaluate=191
 VERDICT: PASS
-states: 257 generated, 129 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=128 Evaluate=128
+states: 385 generated, 193 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=192 Evaluate=192
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if data.len > limit { return "byte limit exceeded"; }` 改为 `    if data.len >= limit { return "byte limit exceeded"; }` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if preserve && stat_kind(path, false) == 1` 改为 `if stat_kind(path, false) == 1` 后，第 141 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
