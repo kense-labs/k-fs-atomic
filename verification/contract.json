@@ -1,0 +1,8 @@
+{
+  "scope": "对普通文件或新路径调用标准库原子替换，限制写入字节数并拒绝末级链接。未模拟断电、权限切换或并发路径替换。",
+  "domain": "0 至 15 字节与 8 个预算组合，检查落盘值。",
+  "mutant": [
+    "    if data.len > limit { return \"byte limit exceeded\"; }",
+    "    if data.len >= limit { return \"byte limit exceeded\"; }"
+  ]
+}
