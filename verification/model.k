@@ -34,4 +34,13 @@ fn main() {
         law(128 + i, expected, ok, post);
         if stat_kind(path, false) == 1 { assert(delete_file(path)); }
     }
+    let bak = str(path, ".bak");
+    assert(write_file(path, "same"));
+    let ok_same = fs_atomic::replace_if_changed(path, "same", 8);
+    let ok_bak = fs_atomic::replace_with_backup(path, "next", bak, 8);
+    var cur: u8[>..] = [];
+    var prev: u8[>..] = [];
+    let stg = fs_atomic::stage_path_for("/a/b", "tmp");
+    law(192, true, ok_same && ok_bak, read_file(path, cur) && cur[..] == "next" && read_file(bak, prev) && prev[..] == "same" && stg == "/a/b.tmp");
+    assert(delete_file(path) && delete_file(bak));
 }

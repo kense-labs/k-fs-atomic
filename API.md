@@ -3,8 +3,12 @@
 建议导入名为 `fs_atomic`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-replace_file(input, options) -> Result
-atomic_diagnostic(error) -> Diagnostic
+replace_file(path, data, limit) -> bool
+replace_mode(path, data, limit, mode, preserve) -> bool
+replace_if_changed(path, data, limit) -> bool
+replace_with_backup(path, data, backup_path, limit) -> bool
+stage_path_for(path, suffix) -> u8[>..]
+atomic_diagnostic(path, data, limit) -> const u8[:]
 ```
 
 | 契约 | 含义 |

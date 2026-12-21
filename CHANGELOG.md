@@ -2,6 +2,14 @@
 
 All notable changes to `k-fs-atomic` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `replace_if_changed`, `replace_with_backup`, and `stage_path_for`.
+
+### Changed
+- Optimized `replace_mode` to use a single staging write and direct hex-table formatting.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

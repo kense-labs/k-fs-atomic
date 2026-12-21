@@ -9,7 +9,15 @@ fn main() {
     let link = str(path, "-link"); assert(symlink(path, link));
     assert(!fs_atomic::replace_file(link, "bad", 4) && stat_size(path, false) == 0);
     assert(fs_atomic::replace_file(path, "new", 3) && stat_size(link, true) == 3);
-    assert(delete_file(link) && delete_file(path));
+    assert(fs_atomic::replace_if_changed(path, "new", 3));
+    assert(fs_atomic::replace_if_changed(path, "upd", 3));
+    let bak = str(path, ".bak");
+    assert(fs_atomic::replace_with_backup(path, "v2", bak, 4));
+    var bak_data: u8[>..] = [];
+    assert(read_file(bak, bak_data) && bak_data[..] == "upd");
+    assert(fs_atomic::stage_path_for("/tmp/a", "tmp") == "/tmp/a.tmp");
+    assert(fs_atomic::stage_path_for("", "tmp") == "");
+    assert(delete_file(bak) && delete_file(link) && delete_file(path));
     let dir = str("atomic-", random_seed());
     assert(make_dir(dir));
     let file = str(dir, "/name"); let alias = str(dir, "/alias");
