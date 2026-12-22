@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `a23017a1c77488863d9073badbd91a958135fecc`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `ec4bc1ba92d850f08a3976814f90480a60b6043c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为普通文件字节预算和原子替换，拒绝末级链接。新增 POSIX 模式选择，支持保留旧文件的九位权限或显式指定新权限。
-- [独立判据及枚举](model.k) 生成 192 个观察值，期望为真的有 60 个，为假的有 132 个。
+- [独立判据及枚举](model.k) 生成 193 个观察值，期望为真的有 61 个，为假的有 132 个。
 - 输入边界为128 个长度和预算组合，加 64 种权限、预算、目标存在与保留策略组合，核对文件内容、权限和失败保留。端到端覆盖目录、链接和非 root 用户写入受限目录。假设受信父目录与串行写入，未证明断电、任意路径竞态或进程被杀后的临时文件清理。
-- 契约文件 SHA-256 为 `371dbfda061f06098d52563b5aac6a792315d48f570f46f954f4541d20427588`。
+- 契约文件 SHA-256 为 `2f6cb2a429bdfb01c99fd6ee9b40e1133f704ee2fb53998cc8ac47204f866ea8`。
 
 ## 结果
 
 ```text
-states: 383 generated, 192 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=191 Evaluate=191
-VERDICT: PASS
 states: 385 generated, 193 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=192 Evaluate=192
+VERDICT: PASS
+states: 387 generated, 194 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=193 Evaluate=193
 VERDICT: PASS
 ```
 
