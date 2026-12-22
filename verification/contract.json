@@ -1,5 +1,15 @@
 {
   "scope": "普通文件字节预算和原子替换，拒绝末级链接。新增 POSIX 模式选择，支持保留旧文件的九位权限或显式指定新权限。",
   "domain": "128 个长度和预算组合，加 64 种权限、预算、目标存在与保留策略组合，核对文件内容、权限和失败保留。端到端覆盖目录、链接和非 root 用户写入受限目录。假设受信父目录与串行写入，未证明断电、任意路径竞态或进程被杀后的临时文件清理。",
-  "mutant": ["if preserve && stat_kind(path, false) == 1", "if stat_kind(path, false) == 1"]
+  "mutant": [
+    "if preserve && stat_kind(path, false) == 1",
+    "if stat_kind(path, false) == 1"
+  ],
+  "verifiedBounds": {
+    "full": 193,
+    "prefix": 192,
+    "previousFull": 192,
+    "previousSource": "a23017a1c77488863d9073badbd91a958135fecc",
+    "preservedRowsSha256": "9ab2b547ae6f6977893e415eb0f5a0e2aa79eca8a9deba76815ce267362fd292"
+  }
 }
